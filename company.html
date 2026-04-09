@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل شركات السياحة المصرية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark-blue: #1A2E40;
+            --light-bg: #F4F7F6;
+            --white: #FFFFFF;
+            --accent: #E67E22;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-blue);
+            line-height: 1.6;
+            padding-top: 70px; /* Space for fixed navbar */
+        }
+
+        /* شريط التنقل - Navbar */
+        nav {
+            background-color: var(--dark-blue);
+            height: 70px;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .logo {
+            color: var(--gold);
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin: 0 15px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        header {
+            background: linear-gradient(rgba(26, 46, 64, 0.8), rgba(26, 46, 64, 0.8)), 
+                        url('https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--gold);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .search-box {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        #companySearch {
+            width: 100%;
+            max-width: 600px;
+            padding: 15px 25px;
+            border-radius: 30px;
+            border: 2px solid var(--gold);
+            font-size: 1rem;
+            font-family: 'Cairo', sans-serif;
+            outline: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .category-title {
+            display: flex;
+            align-items: center;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--gold);
+            color: var(--dark-blue);
+        }
+
+        .category-title::before {
+            content: '🏛️';
+            margin-left: 10px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .company-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #eee;
+        }
+
+        .company-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .card-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .company-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark-blue);
+        }
+
+        .company-desc {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .visit-link {
+            display: block;
+            background: linear-gradient(45deg, var(--dark-blue), #2c3e50);
+            color: var(--white);
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .visit-link:hover {
+            background: var(--gold);
+            color: var(--dark-blue);
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            background: rgba(212, 175, 55, 0.15);
+            color: #8a6d1c;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--dark-blue);
+            color: var(--white);
+            margin-top: 60px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gold);
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 0 20px; }
+            .nav-links { display: none; } /* مخفي في الموبايل للتبسيط */
+            header h1 { font-size: 2rem; }
+            header { padding: 60px 20px; }
+            .grid-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#" class="logo">🇪🇬 دليل السياحة</a>
+    <ul class="nav-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        
+        <li><a href="#">اتصل بنا</a></li>
+    </ul>
+</nav>
+
+<header>
+    <h1>كنوز مصر السياحية</h1>
+    <p>دليلكم الشامل لأفضل شركات السياحة في أرض الفراعنة</p>
+</header>
+
+<div class="container">
+    
+    <div class="search-box">
+        <input type="text" id="companySearch" placeholder="ابحث عن شركة محددة بتفوق..." onkeyup="filterCompanies()">
+    </div>
+
+    <!-- فئة الشركات الكبرى -->
+    <h2 class="category-title" id="group1">الشركات الكبرى والناقل الوطني</h2>
+    <div class="grid-layout">
+        <div class="company-card">
+            <img src="https://images.unsplash.com/photo-1568503140544-77429183a21e?auto=format&fit=crop&w=600&q=80" alt="طيران فوق مصر" class="card-img">
+            <div class="card-content">
+                <div>
+                    <span class="tag">ناقل وطني</span>
+                    <h3 class="company-name">مصر للطيران (EgyptAir)</h3>
+                    <p class="company-desc">الناقل الوطني المصري برحلات تربط العالم بجمال مصر التاريخي.</p>
+                </div>
+                <a href="https://www.egyptair.com" target="_blank" class="visit-link">زيارة الموقع الرسمي</a>
+            </div>
+        </div>
+        <div class="company-card">
+            <img src="https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=600&q=80" alt="معابد الأقصر" class="card-img">
+            <div class="card-content">
+                <div>
+                    <span class="tag">سياحة وفنادق</span>
+                    <h3 class="company-name">ترافكو (Travco Group)</h3>
+                    <p class="company-desc">عملاق السياحة والضيافة، متخصص في الرحلات النيلية والفنادق الفاخرة.</p>
+                </div>
+                <a href="https://www.travcogroup.com" target="_blank" class="visit-link">استكشاف العروض</a>
+            </div>
+        </div>
+        <div class="company-card">
+            <img src="https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=600&q=80" alt="أبو سمبل" class="card-img">
+            <div class="card-content">
+                <div>
+                    <span class="tag">سياحة دينية وترفيهية</span>
+                    <h3 class="company-name">بلو سكاي (Blue Sky)</h3>
+                    <p class="company-desc">رحلات متكاملة تشمل السياحة الدينية والترفيهية في أجمل مدن مصر.</p>
+                </div>
+                <a href="https://www.blueskygroup.net" target="_blank" class="visit-link">عرض البرامج</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- فئة الشركات المتخصصة -->
+    <h2 class="category-title" id="group2">سياحة نيلية وبرامج أثرية</h2>
+    <div class="grid-layout">
+        <div class="company-card">
+            <img src="https://images.unsplash.com/photo-1544634076-a196a1ff461e?auto=format&fit=crop&w=600&q=80" alt="نهر النيل" class="card-img">
+            <div class="card-content">
+                <div>
+                    <span class="tag">رحلات نيلية</span>
+                    <h3 class="company-name">أبركرومبي آند كنت (A&K)</h3>
+                    <p class="company-desc">خبراء الرحلات النيلية الفاخرة على متن بواخر ملكية تاريخية.</p>
+                </div>
+                <a href="https://www.abercrombiekent.com/egypt" target="_blank" class="visit-link">رحلات النيل</a>
+            </div>
+        </div>
+        <div class="company-card">
+            <img src="https://images.unsplash.com/photo-1590510326499-f3c333512e22?auto=format&fit=crop&w=600&q=80" alt="شواطئ مصر" class="card-img">
+            <div class="card-content">
+                <div>
+                    <span class="tag">سياحة داخلية</span>
+                    <h3 class="company-name">إكسيلانت تورز (Excellent Tours)</h3>
+                    <p class="company-desc">برامج سياحية داخلية متميزة في شرم الشيخ، الغردقة، ودهب.</p>
+                </div>
+                <a href="https://www.excellent-tours.com" target="_blank" class="visit-link">احجز الآن</a>
+            </div>
+        </div>
+        <div class="company-card">
+            <img src="https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=600&q=80" alt="تمثال رمسيس" class="card-img">
+            <div class="card-content">
+                <div>
+                    <span class="tag">مؤتمرات VIP</span>
+                    <h3 class="company-name">إيميكو تورز (Emeco Travel)</h3>
+                    <p class="company-desc">خدمة كبار الشخصيات وتنظيم المؤتمرات الدولية بأسلوب عصري.</p>
+                </div>
+                <a href="https://www.emeco.com" target="_blank" class="visit-link">خدمات الأعمال</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- فئة الحجز الإلكتروني -->
+    <h2 class="category-title" id="group3">منصات الحجز والتقنيات السياحية</h2>
+    <div class="grid-layout">
+        <div class="company-card">
+            <img src="https://images.unsplash.com/photo-1523302164065-0d7c31e28078?auto=format&fit=crop&w=600&q=80" alt="فندق مصري" class="card-img">
+            <div class="card-content">
+                <div>
+                    <span class="tag">تطبيق إلكتروني</span>
+                    <h3 class="company-name">تريلا (Trella Travel)</h3>
+                    <p class="company-desc">أحدث العروض السياحية المخصصة للشباب بأسعار لا تقبل المنافسة.</p>
+                </div>
+                <a href="#" class="visit-link">استكشف التطبيق</a>
+            </div>
+        </div>
+        <div class="company-card">
+            <img src="https://images.unsplash.com/photo-1544634076-a196a1ff461e?auto=format&fit=crop&w=600&q=80" alt="طائرة سفر" class="card-img">
+            <div class="card-content">
+                <div>
+                    <span class="tag">حجوزات ذكية</span>
+                    <h3 class="company-name">يا مسافر (Yamsafer)</h3>
+                    <p class="company-desc">منصة شاملة لحجز الفنادق والطيران بأسعار تناسب الجميع.</p>
+                </div>
+                <a href="https://www.yamsafer.com" target="_blank" class="visit-link">زيارة المنصة</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>تم تجميع هذه القائمة بعناية لاستكشاف عظمة مصر | 2024 🇪🇬</p>
+    <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.7;">حقوق الصور تعود لمبدعيها عبر Unsplash</p>
+</footer>
+
+<script>
+    function filterCompanies() {
+        let input = document.getElementById('companySearch').value.toLowerCase();
+        let cards = document.getElementsByClassName('company-card');
+        
+        for (let i = 0; i < cards.length; i++) {
+            let name = cards[i].getElementsByClassName('company-name')[0].innerText.toLowerCase();
+            let desc = cards[i].getElementsByClassName('company-desc')[0].innerText.toLowerCase();
+            
+            if (name.includes(input) || desc.includes(input)) {
+                cards[i].style.display = "";
+            } else {
+                cards[i].style.display = "none";
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

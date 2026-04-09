@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة السياحة المصرية | تجربة متكاملة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo" style="font-weight: 900; font-size: 1.5rem;">مصر <span style="color: var(--primary);">360</span></div>
+        <ul class="nav-links">
+            <li><a onclick="router.navigate('home')" id="link-home">الرئيسية</a></li>
+            <li><a onclick="router.navigate('attractions')" id="link-attractions">المعالم</a></li>
+            <li><a onclick="router.navigate('booking')" id="link-booking">الحجز</a></li>
+            <li><a onclick="router.navigate('culture')" id="link-culture">الثقافة</a></li>
+            <li><a href="hotesl.html">الفنادق الملكية</a></li>
+            <li><a href="guide.html">مرشد سياحي</a></li>
+            <li><a href="company.html">شركات السياحة</a></li>
+            <li><a href="contact.html">
+                تواصل معنا
+            </a></li>
+        </ul>
+        <button class="btn-theme" id="themeToggle">🌙</button>
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    </nav>
+
+    <div id="app-content">
+        </div>
+
+    <footer>
+        <p>بوابة السياحة المصرية المتكاملة &copy; 2026</p>
+    </footer>
+
+    <script src="htua.Js"></script>
+</body>
+</html>

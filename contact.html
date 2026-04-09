@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا - عبق التاريخ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --royal-gold: #D4AF37;
+            --deep-navy: #0A192F;
+            --accent-teal: #64FFDA;
+            --slate: #8892B0;
+            --light-slate: #CCD6F6;
+            --white: #E6F1FF;
+            --nav-height: 80px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--deep-navy);
+            /* صورة أثرية لمصر (الأهرامات) مع طبقة تعتيم احترافية */
+            background: linear-gradient(rgba(10, 25, 47, 0.75), rgba(10, 25, 47, 0.85)), 
+                        url('https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--light-slate);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* شريط التنقل العلوي (Navbar) */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--nav-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 8%;
+            background: rgba(10, 25, 47, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--royal-gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-size: 0.95rem;
+            transition: 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--royal-gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            right: 0;
+            background: var(--royal-gold);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* الحاوية الرئيسية */
+        .main-wrapper {
+            padding-top: calc(var(--nav-height) + 40px);
+            padding-bottom: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .contact-card {
+            width: 90%;
+            max-width: 1150px;
+            background: rgba(17, 34, 64, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+        }
+
+        /* الجانب الأيمن (المعلومات) */
+        .info-section {
+            background: rgba(10, 25, 47, 0.4);
+            padding: 60px 45px;
+            border-left: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .info-section h2 {
+            font-size: 2.4rem;
+            color: var(--royal-gold);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .info-section p {
+            color: var(--light-slate);
+            margin-bottom: 45px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 35px;
+            transition: 0.4s;
+        }
+
+        .contact-item:hover {
+            transform: scale(1.05);
+        }
+
+        .icon-circle {
+            width: 55px;
+            height: 55px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--royal-gold);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 20px;
+            color: var(--royal-gold);
+            font-size: 1.5rem;
+        }
+
+        .item-text h4 {
+            font-size: 0.85rem;
+            color: var(--royal-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .item-text p {
+            margin-bottom: 0;
+            color: var(--white);
+            font-size: 1.05rem;
+        }
+
+        /* الجانب الأيسر (النموذج) */
+        .form-section {
+            padding: 60px;
+            background: rgba(17, 34, 64, 0.3);
+        }
+
+        .form-section h3 {
+            font-size: 1.6rem;
+            color: var(--white);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 35px;
+        }
+
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 12px 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--white);
+            font-size: 1.1rem;
+            font-family: 'Cairo', sans-serif;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group label {
+            position: absolute;
+            right: 0;
+            top: 12px;
+            color: var(--slate);
+            pointer-events: none;
+            transition: 0.3s ease;
+        }
+
+        .input-group input:focus ~ label,
+        .input-group input:valid ~ label,
+        .input-group textarea:focus ~ label,
+        .input-group textarea:valid ~ label {
+            top: -20px;
+            font-size: 0.85rem;
+            color: var(--royal-gold);
+        }
+
+        .input-group input:focus, .input-group textarea:focus {
+            border-bottom: 1px solid var(--royal-gold);
+        }
+
+        .submit-btn {
+            background: var(--royal-gold);
+            color: var(--deep-navy);
+            border: none;
+            padding: 18px 32px;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 100%;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.3);
+            filter: brightness(1.1);
+        }
+
+        /* رسالة النجاح */
+        #successMsg {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .success-icon {
+            font-size: 4.5rem;
+            color: var(--royal-gold);
+            margin-bottom: 25px;
+        }
+
+        /* التجاوب */
+        @media (max-width: 950px) {
+            .contact-card {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                padding: 0 5%;
+            }
+            .nav-links {
+                display: none;
+            }
+            .info-section, .form-section {
+                padding: 45px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل الملكي -->
+    <nav>
+        <a href="#" class="logo">
+            <span>⚜️</span> مِصر الخالدة
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="#">الرحلات الأثرية</a></li>
+            <li><a href="#">الخدمات الخاصة</a></li>
+            <li><a href="#">عن الحضارة</a></li>
+        </ul>
+        <div class="nav-extra">
+            <button style="background:transparent; border:1px solid var(--royal-gold); color:var(--royal-gold); padding:8px 20px; border-radius:4px; cursor:pointer; font-family:'Cairo'">EN</button>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        <div class="contact-card">
+            
+            <!-- قسم معلومات التواصل -->
+            <div class="info-section">
+                <h2>تواصل مع التاريخ</h2>
+                <p>نحن هنا لمساعدتك في التخطيط لرحلة العمر في أرض الفراعنة. استفساراتك محل اهتمامنا الدائم.</p>
+                
+                <div class="contact-item">
+                    <div class="icon-circle">🏛️</div>
+                    <div class="item-text">
+                        <h4>المكتب الإقليمي</h4>
+                        <p>حي الزمالك، القاهرة، جمهورية مصر العربية</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="icon-circle">📱</div>
+                    <div class="item-text">
+                        <h4>الخط الساخن</h4>
+                        <p>+20 123 456 7890</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="icon-circle">✉️</div>
+                    <div class="item-text">
+                        <h4>بريد كبار الزوار</h4>
+                        <p>royal-concierge@egypt-legacy.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم النموذج التفاعلي -->
+            <div class="form-section">
+                <div id="formContainer">
+                    <h3>اترك بصمتك وسنتواصل معك</h3>
+                    <form id="contactForm">
+                        <div class="input-group">
+                            <input type="text" id="name" required>
+                            <label>الاسم الكريم</label>
+                        </div>
+
+                        <div class="input-group">
+                            <input type="email" id="email" required>
+                            <label>البريد الإلكتروني</label>
+                        </div>
+
+                        <div class="input-group">
+                            <input type="text" id="subject" required>
+                            <label>نوع الاستفسار</label>
+                        </div>
+
+                        <div class="input-group">
+                            <textarea id="message" rows="4" required></textarea>
+                            <label>تفاصيل طلبك</label>
+                        </div>
+
+                        <button type="submit" class="submit-btn">إرسال الطلاب</button>
+                    </form>
+                </div>
+
+                <!-- رسالة النجاح -->
+                <div id="successMsg">
+                    <div class="success-icon">⚜️</div>
+                    <h2>تم استلام طلبك</h2>
+                    <p style="margin-top:15px; font-size: 1.1rem; color: var(--white);">سنقوم بالتواصل معك عبر فريقنا المتخصص لضمان تجربة تليق بك.</p>
+                    <button class="submit-btn" style="margin-top: 40px; background:transparent; border:1px solid var(--royal-gold); color:var(--royal-gold);" onclick="location.reload()">إرسال استفسار آخر</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const btn = e.target.querySelector('.submit-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = 'جاري المعالجة...';
+            btn.style.opacity = '0.7';
+            btn.disabled = true;
+
+            // محاكاة الإرسال
+            setTimeout(() => {
+                document.getElementById('formContainer').style.display = 'none';
+                document.getElementById('successMsg').style.display = 'block';
+            }, 1800);
+        });
+    </script>
+
+</body>
+</html>

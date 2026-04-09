@@ -1,0 +1,341 @@
+:root {
+    --primary: #d4af37;
+    --secondary: #1a2a6c;
+    --dark: #0f172a;
+    --light: #f8f9fa;
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+    --light: #121212;
+    --dark: #f8f9fa;
+    --card-bg: #1e1e1e;
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: var(--light);
+    color: var(--dark);
+    transition: var(--transition);
+    overflow-x: hidden;
+}
+
+/* القائمة العلوية */
+nav {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0; width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+}
+
+[data-theme="dark"] nav { background: rgba(18, 18, 18, 0.95); }
+
+.nav-links { display: flex; list-style: none; gap: 20px; }
+.nav-links li a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+.nav-links li a.active { color: var(--primary); background: rgba(212, 175, 55, 0.1); }
+
+/* حاوية المحتوى الديناميكي */
+#app-content {
+    margin-top: 80px;
+    min-height: calc(100vh - 160px);
+    padding: 20px 5%;
+}
+
+/* تأثيرات الانتقال بين الصفحات */
+.fade-in {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* تنسيقات عامة للمكونات */
+.hero {
+    height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(rgba(26, 42, 108, 0.7), rgba(26, 42, 108, 0.7)), url('https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1200&q=80');
+    background-size: cover; background-position: center;
+    border-radius: 20px;
+    color: white;
+    margin-bottom: 40px;
+}
+
+.grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: var(--card-bg, #fff);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.styled-table {
+    width: 100%; border-collapse: collapse; margin-top: 20px;
+    background: var(--card-bg, #fff); border-radius: 10px; overflow: hidden;
+}
+.styled-table th { background: var(--secondary); color: white; padding: 15px; }
+.styled-table td { padding: 15px; text-align: center; border-bottom: 1px solid #eee; }
+
+footer {
+    background: var(--secondary);
+    color: white; text-align: center; padding: 40px; margin-top: 40px;
+}
+
+.btn-theme {
+    background: var(--primary); border: none; padding: 8px; 
+    border-radius: 50%; cursor: pointer; font-size: 1.2rem;
+}
+
+
+
+
+
+
+
+
+
+/* =========================
+   الأساسيات
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+:root {
+    --primary: #c9a24d;
+    --dark: #111;
+    --light: #fff;
+}
+
+body {
+    background: #f9f9f9;
+    color: #222;
+}
+
+/* =========================
+   Navbar
+========================= */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #222;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-theme {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* =========================
+   المحتوى
+========================= */
+#app-content {
+    padding: 40px;
+    min-height: 70vh;
+}
+
+/* =========================
+   Footer
+========================= */
+footer {
+    background: #111;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+}
+
+/* =========================
+   📱 موبايل صغير (أقل من 576px)
+========================= */
+@media (max-width: 575px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+        text-align: center;
+    }
+
+    #app-content {
+        padding: 20px;
+    }
+
+    footer {
+        font-size: 14px;
+    }
+}
+
+/* =========================
+   📱 موبايل كبير (576px – 767px)
+========================= */
+@media (min-width: 576px) and (max-width: 767px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    #app-content {
+        padding: 25px;
+    }
+}
+
+/* =========================
+   📲 تابلت (768px – 991px)
+========================= */
+@media (min-width: 768px) and (max-width: 991px) {
+    nav {
+        padding: 15px 25px;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    #app-content {
+        padding: 30px;
+    }
+}
+
+/* =========================
+   💻 لابتوب (992px – 1199px)
+========================= */
+@media (min-width: 992px) and (max-width: 1199px) {
+    nav {
+        padding: 20px 35px;
+    }
+
+    #app-content {
+        padding: 40px;
+    }
+}
+
+/* =========================
+   🖥️ شاشات كبيرة (1200px+)
+========================= */
+@media (min-width: 1200px) {
+    nav {
+        padding: 20px 60px;
+    }
+
+    #app-content {
+        padding: 50px 80px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* زر الهامبرجر */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+/* 📱 موبايل */
+@media (max-width: 767px) {
+
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 15px;
+        background: #fff;
+        padding: 15px 0;
+        border-top: 1px solid #eee;
+    }
+
+    .nav-links li {
+        text-align: center;
+        padding: 10px 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+}

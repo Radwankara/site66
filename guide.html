@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مرشدك في مصر | تواصل الآن</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Reem+Kufi:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #008080;
+            --secondary: #f4a261;
+            --accent: #e76f51;
+            --dark: #264653;
+            --white: #ffffff;
+            --gold: #d4af37;
+            --gray: #f4f4f4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f8f9fa;
+            color: var(--dark);
+            overflow-x: hidden;
+            padding-top: 70px;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .nav-logo {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .nav-actions { display: flex; gap: 10px; }
+
+        .btn-nav {
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid var(--primary);
+            white-space: nowrap;
+        }
+
+        .btn-login { background: transparent; color: var(--primary); }
+        .btn-register { background: var(--primary); color: white; }
+        .btn-join-guide { background: var(--secondary); color: white; border-color: var(--secondary); }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 50vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+            clip-path: ellipse(150% 100% at 50% 0%);
+        }
+
+        .hero h1 { font-family: 'Reem Kufi', sans-serif; font-size: 3rem; margin-bottom: 10px; }
+
+        /* --- Search & Filters --- */
+        .search-container { width: 90%; max-width: 800px; background: white; padding: 8px; border-radius: 50px; display: flex; box-shadow: 0 15px 35px rgba(0,0,0,0.1); margin: -40px auto 30px; position: relative; z-index: 10; }
+        .search-input { flex: 1; border: none; padding: 15px 25px; border-radius: 50px; font-size: 1.1rem; outline: none; font-family: 'Cairo'; }
+        .search-btn { background: var(--primary); color: white; border: none; padding: 0 35px; border-radius: 50px; cursor: pointer; font-weight: bold; }
+
+        .section-title { font-family: 'Reem Kufi', sans-serif; font-size: 2rem; color: var(--primary); text-align: center; margin: 40px 0 30px; position: relative; }
+        .section-title::after { content: ''; width: 60px; height: 3px; background: var(--secondary); position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); }
+
+        .guides-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; padding: 0 5% 60px; max-width: 1300px; margin: 0 auto; }
+        .guide-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: 0.3s; }
+        .guide-card:hover { transform: translateY(-5px); }
+        .guide-banner { height: 80px; background: linear-gradient(135deg, var(--primary), var(--secondary)); position: relative; }
+        .guide-avatar { width: 80px; height: 80px; border-radius: 50%; border: 3px solid white; position: absolute; bottom: -40px; right: 20px; object-fit: cover; background: #eee; }
+        .guide-content { padding: 50px 20px 20px; }
+        .guide-name { font-size: 1.2rem; font-weight: bold; }
+        .guide-specialty { color: var(--primary); font-size: 0.8rem; margin-bottom: 10px; font-weight: bold; }
+        .btn-chat { width: 100%; padding: 10px; border-radius: 10px; background: var(--primary); color: white; border: none; cursor: pointer; font-weight: bold; margin-top: 10px; transition: 0.3s; }
+        .btn-chat:hover { background: var(--dark); }
+
+        /* --- Modals --- */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 2000; padding: 20px; }
+        .modal-overlay.active { display: flex; animation: fadeIn 0.3s ease; }
+        
+        .modal-card { background: white; width: 100%; max-width: 500px; border-radius: 25px; overflow: hidden; position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.2); max-height: 90vh; display: flex; flex-direction: column; }
+        .modal-body { padding: 30px; overflow-y: auto; text-align: center; }
+        .close-btn { position: absolute; top: 20px; left: 20px; font-size: 1.5rem; cursor: pointer; color: #999; z-index: 10; }
+
+        /* Contact Details in Modal */
+        .guide-profile-img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 15px; border: 4px solid var(--primary); }
+        .contact-options { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+        .contact-btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px; border-radius: 12px; text-decoration: none; font-weight: bold; color: white; transition: 0.3s; }
+        .btn-whatsapp { background: #25D366; }
+        .btn-phone { background: var(--primary); }
+
+        /* Form Styles */
+        .form-group { margin-bottom: 15px; text-align: right; }
+        .form-control { width: 100%; padding: 12px 15px; border: 1.5px solid #eee; border-radius: 12px; font-family: 'Cairo'; outline: none; }
+        .submit-btn { width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 15px; font-weight: bold; cursor: pointer; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="#" class="nav-logo">
+            <i class="fas fa-pyramids" style="color: var(--gold)"></i>
+            <span>مرشد مصر</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="#">المرشدين</a></li>
+            <li><a href="#">عن المنصة</a></li>
+        </ul>
+        <div class="nav-actions">
+            <!-- <button class="btn-nav btn-login">دخول</button>
+            <button class="btn-nav btn-register">تسجيل</button> -->
+            <button class="btn-nav btn-join-guide" onclick="toggleModal('registerModal', true)">انضم كمرشد</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>مصر بعيون أهلها</h1>
+        <p>تواصل مع نخبة المرشدين المعتمدين في جميع المحافظات</p>
+    </section>
+
+    <div class="search-container">
+        <input type="text" class="search-input" placeholder="ابحث عن مرشد في مدينتك..." id="searchInput">
+        <button class="search-btn">بحث</button>
+    </div>
+
+    <h2 class="section-title">نخبة المرشدين</h2>
+    <div class="guides-grid" id="guidesGrid"></div>
+
+    <!-- Contact Modal -->
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal-card">
+            <span class="close-btn" onclick="toggleModal('contactModal', false)">&times;</span>
+            <div class="modal-body" id="contactModalBody">
+                <!-- Content injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal-card">
+            <span class="close-btn" onclick="toggleModal('registerModal', false)">&times;</span>
+            <div class="modal-body">
+                <h2>انضم كمرشد محترف</h2>
+                <p>املأ البيانات التالية لنقوم بمراجعة ملفك</p>
+                <form onsubmit="handleRegistration(event)">
+                    <div class="form-group">
+                        <label>الاسم بالكامل</label>
+                        <input type="text" class="form-control" placeholder="الاسم كما في الترخيص" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الترخيص</label>
+                        <input type="text" class="form-control" placeholder="رقم ترخيص وزارة السياحة" required>
+                    </div>
+                    <button type="submit" class="submit-btn">إرسال الطلب</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data
+        const guides = [
+            { id: 1, name: "د. محمود إبراهيم", location: "الأقصر", specialty: "آثار وتاريخ قديم", img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=400", phone: "0100000000" },
+            { id: 2, name: "أ. مروة الشاذلي", location: "القاهرة", specialty: "تاريخ إسلامي وقبطي", img: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?q=80&w=400", phone: "0110000000" },
+            { id: 3, name: "ياسمين كمال", location: "الإسكندرية", specialty: "سياحة ثقافية", img: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=400", phone: "0120000000" }
+        ];
+
+        // Render Guides
+        function renderGuides() {
+            const grid = document.getElementById('guidesGrid');
+            grid.innerHTML = guides.map(g => `
+                <div class="guide-card">
+                    <div class="guide-banner">
+                        <img src="${g.img}" class="guide-avatar">
+                    </div>
+                    <div class="guide-content">
+                        <div class="guide-name">${g.name}</div>
+                        <div class="guide-specialty">${g.specialty} | ${g.location}</div>
+                        <button class="btn-chat" onclick="openContactModal(${g.id})">تواصل الآن</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Modal Logic
+        function toggleModal(modalId, show) {
+            const modal = document.getElementById(modalId);
+            if (show) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            } else {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Open Contact Modal with Specific Guide Info
+        function openContactModal(guideId) {
+            const guide = guides.find(g => g.id === guideId);
+            const modalBody = document.getElementById('contactModalBody');
+            
+            modalBody.innerHTML = `
+                <img src="${guide.img}" class="guide-profile-img">
+                <h2>${guide.name}</h2>
+                <p style="color: var(--primary); font-weight: bold;">${guide.specialty}</p>
+                <p><i class="fas fa-map-marker-alt"></i> مرشد معتمد في ${guide.location}</p>
+                
+                <div class="contact-options">
+                    <a href="https://wa.me/${guide.phone}" class="contact-btn btn-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i> مراسلة عبر واتساب
+                    </a>
+                    <a href="tel:${guide.phone}" class="contact-btn btn-phone">
+                        <i class="fas fa-phone"></i> اتصال هاتفي مباشر
+                    </a>
+                </div>
+            `;
+            
+            toggleModal('contactModal', true);
+        }
+
+        function handleRegistration(event) {
+            event.preventDefault();
+            alert('تم استلام طلبك! سنقوم بمراجعة الترخيص والتواصل معك.');
+            toggleModal('registerModal', false);
+        }
+
+        // Initialize
+        renderGuides();
+
+        // Close on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                toggleModal(event.target.id, false);
+            }
+        }
+    </script>
+</body>
+</html>
